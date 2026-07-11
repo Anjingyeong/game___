@@ -55,6 +55,15 @@ $env:PATH = "C:\msys64\ucrt64\bin;" + $env:PATH
 .\scripts\render-nyang-night-market-5s.ps1
 ```
 
+## Git / GitHub
+
+| 항목 | 값 |
+|------|-----|
+| Branch | `art/nyang-night-market-5s` |
+| Commit | `8a66e4865aa8d081fef6cff720b9ea8f242560cc` |
+| Remote push | `origin/art/nyang-night-market-5s` |
+| Pull request | https://github.com/Anjingyeong/game___/pull/1 |
+
 ## 결론
 
 5초 **냥냥 야시장 사격장** 아트 테스트 산출물이 생성되었고, equirectangular 2:1 비율과 YouTube 360° spherical 메타데이터가 확인되었다.
