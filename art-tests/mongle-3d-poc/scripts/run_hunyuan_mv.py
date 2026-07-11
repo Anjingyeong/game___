@@ -37,32 +37,6 @@ def mesh_stats(mesh) -> dict:
         return {"error": str(e)}
 
 
-def shape_qc(mesh) -> dict:
-    """Lightweight mesh QC gates before texture."""
-    notes = []
-    ok = True
-    try:
-        v, f = len(mesh.vertices), len(mesh.faces)
-        if v < 500 or f < 500:
-            ok = False
-            notes.append(f"too few verts/faces v={v} f={f}")
-        if f > 2_000_000:
-            notes.append("very dense mesh")
-        # bounding box aspect
-        import numpy as np
-
-        bb = mesh.bounds
-        extents = bb[1] - bb[0]
-        if float(extents.min()) <= 1e-6:
-            ok = False
-            notes.append("degenerate bounds")
-        notes.append(f"extents={extents.tolist()}")
-    except Exception as e:
-        ok = False
-        notes.append(f"qc error: {e}")
-    return {"pass": ok, "notes": notes}
-
-
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "textures").mkdir(exist_ok=True)
@@ -140,26 +114,36 @@ def main() -> int:
         gen["runtime_sec"] = round(time.time() - t0, 2)
         if torch.cuda.is_available():
             gen["peak_vram_GiB"] = round(torch.cuda.max_memory_allocated() / (1024**3), 3)
-        gen["mesh"] = mesh_stats(mesh)
+
+        # Real integrity QC: floater components / watertight; strip to largest body
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import mesh_cleanup
+
         glb = OUT / "mongle_multiview.glb"
         obj = OUT / "mongle_multiview.obj"
-        mesh.export(str(glb))
-        mesh.export(str(obj))
-        gen["outputs"] = {"glb": str(glb), "obj": str(obj)}
-        qc = shape_qc(mesh)
-        gen["shape_qc"] = qc
-        gen["success"] = True
-        log(f"shape OK {gen['mesh']} qc={qc}")
+        raw_glb = OUT / "mongle_multiview_raw.glb"
+        clean = mesh_cleanup.clean_and_export(mesh, glb, obj, raw_glb=raw_glb)
+        gen["mesh"] = clean["mesh"]
+        gen["shape_qc"] = {
+            "pass": clean["pass"],
+            "raw": clean["raw_qc"],
+            "cleaned": clean["cleaned_qc"],
+            "notes": clean["notes"],
+        }
+        gen["outputs"] = clean["outputs"]
+        gen["success"] = bool(clean["pass"])
+        log(f"shape clean {gen['mesh']} qc_pass={clean['pass']} notes={clean['notes']}")
 
-        if qc.get("pass"):
+        if clean.get("pass"):
             gen["texture_attempted"] = True
             try:
                 from hy3dgen.texgen import Hunyuan3DPaintPipeline
 
-                log("texture pass...")
+                log("texture pass on cleaned mesh...")
                 t1 = time.time()
                 tex = Hunyuan3DPaintPipeline.from_pretrained("tencent/Hunyuan3D-2")
-                textured = tex(mesh, image=images["front"])
+                cleaned_mesh = mesh_cleanup.keep_largest_component(mesh)
+                textured = tex(cleaned_mesh, image=images["front"])
                 tpath = OUT / "mongle_textured.glb"
                 textured.export(str(tpath))
                 gen["texture_runtime_sec"] = round(time.time() - t1, 2)
@@ -171,7 +155,7 @@ def main() -> int:
                 gen["texture_error"] = str(te)
                 log(f"texture FAIL: {te}")
         else:
-            log("skip texture: shape QC failed")
+            log("skip texture: shape QC failed after cleanup")
     except Exception as e:
         gen["success"] = False
         gen["error"] = str(e)

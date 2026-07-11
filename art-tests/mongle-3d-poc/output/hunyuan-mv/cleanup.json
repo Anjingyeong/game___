@@ -1,0 +1,85 @@
+{
+  "pass": true,
+  "raw_qc": {
+    "pass": false,
+    "cleaned": false,
+    "stats": {
+      "components": 667153,
+      "total_faces": 1388416,
+      "total_vertices": 1027782,
+      "main_faces": 721264,
+      "main_vertices": 360630,
+      "floater_faces": 667152,
+      "floater_vertices": 667152,
+      "floater_face_pct": 48.051,
+      "floater_components": 667152,
+      "junk_like_components_faces_le_4": 667152,
+      "raw_watertight": false,
+      "main_watertight": true,
+      "main_extents": [
+        1.3491188883781433,
+        1.968406081199646,
+        1.6758176684379578
+      ]
+    },
+    "notes": [
+      "raw floater_face_pct=48.051 > 5.0 (667152 floater components) \u2014 requires largest-component strip",
+      "high component count: 667153"
+    ],
+    "thresholds": {
+      "max_floater_face_pct": 5.0,
+      "min_main_faces": 500,
+      "require_main_watertight": false
+    }
+  },
+  "cleaned_qc": {
+    "pass": true,
+    "cleaned": true,
+    "stats": {
+      "components": 1,
+      "total_faces": 721264,
+      "total_vertices": 360630,
+      "main_faces": 721264,
+      "main_vertices": 360630,
+      "floater_faces": 0,
+      "floater_vertices": 0,
+      "floater_face_pct": 0.0,
+      "floater_components": 0,
+      "junk_like_components_faces_le_4": 0,
+      "raw_watertight": true,
+      "main_watertight": true,
+      "main_extents": [
+        1.3491188883781433,
+        1.968406081199646,
+        1.6758176684379578
+      ]
+    },
+    "notes": [],
+    "thresholds": {
+      "max_floater_face_pct": 5.0,
+      "min_main_faces": 500,
+      "require_main_watertight": false
+    }
+  },
+  "outputs": {
+    "glb": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\output\\hunyuan-mv\\mongle_multiview.glb",
+    "obj": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\output\\hunyuan-mv\\mongle_multiview.obj",
+    "raw_glb": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\output\\hunyuan-mv\\mongle_multiview_raw.glb"
+  },
+  "mesh": {
+    "vertices": 360630,
+    "faces": 721264,
+    "raw_vertices": 1027782,
+    "raw_faces": 1388416,
+    "raw_components": 667153,
+    "raw_floater_face_pct": 48.051,
+    "main_watertight": true,
+    "raw_watertight": false
+  },
+  "notes": [
+    "raw components=667153 floater_face_pct=48.051",
+    "cleaned components=1 faces=721264 watertight=True",
+    "raw floater_face_pct=48.051 > 5.0 (667152 floater components) \u2014 requires largest-component strip",
+    "high component count: 667153"
+  ]
+}

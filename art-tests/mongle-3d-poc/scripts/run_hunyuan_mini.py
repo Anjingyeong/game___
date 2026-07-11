@@ -119,14 +119,32 @@ def main() -> int:
         elapsed = time.time() - t0
         gen["runtime_sec"] = round(elapsed, 2)
         gen["peak_vram_GiB"] = peak_vram_gb()
-        gen["mesh"] = mesh_stats(mesh)
+        # Real integrity QC + largest-component strip (reject multi-component junk)
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import mesh_cleanup
+
         glb = OUT / "mongle_shape.glb"
         obj = OUT / "mongle_shape.obj"
-        mesh.export(str(glb))
-        mesh.export(str(obj))
-        gen["outputs"] = {"glb": str(glb), "obj": str(obj)}
-        gen["success"] = True
-        log(f"OK runtime={elapsed:.1f}s mesh={gen['mesh']} vram={gen['peak_vram_GiB']}")
+        raw_glb = OUT / "mongle_shape_raw.glb"
+        clean = mesh_cleanup.clean_and_export(mesh, glb, obj, raw_glb=raw_glb)
+        gen["mesh"] = clean["mesh"]
+        gen["shape_qc"] = {
+            "pass": clean["pass"],
+            "raw": clean["raw_qc"],
+            "cleaned": clean["cleaned_qc"],
+            "notes": clean["notes"],
+        }
+        gen["outputs"] = clean["outputs"]
+        gen["success"] = bool(clean["pass"])
+        if not clean["pass"]:
+            gen["error"] = "shape QC failed after largest-component cleanup"
+            log(f"QC FAIL notes={clean['notes']}")
+        else:
+            log(
+                f"OK runtime={elapsed:.1f}s cleaned_mesh={gen['mesh']} "
+                f"raw_floater_pct={gen['mesh'].get('raw_floater_face_pct')} "
+                f"vram={gen['peak_vram_GiB']}"
+            )
     except Exception as e:
         gen["success"] = False
         gen["error"] = str(e)
