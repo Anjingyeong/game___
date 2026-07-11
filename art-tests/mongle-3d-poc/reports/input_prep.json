@@ -1,0 +1,70 @@
+{
+  "concept_sheet": "art-tests/mongle-3d-poc/reference/mongle_concept_sheet.png",
+  "concept_sheet_NOT_used_as_single_3d_input": true,
+  "bg_method": "pad_white_keep_crop_pixels",
+  "quality_caveats": [
+    "Native turnaround panels are ~180-220px; Lanczos upscale to fill 1024 canvas for model input.",
+    "For production, re-export orthographic views at native >=1024 from design tool.",
+    "left.png is mirrored from side panel (true left not on sheet)."
+  ],
+  "front": {
+    "native_crop_px": [
+      180,
+      240
+    ],
+    "scale_factor": 3.84,
+    "upscaled_from_concept_crop": true,
+    "box_xyxy": [
+      720,
+      115,
+      900,
+      355
+    ],
+    "path": "input/front.png",
+    "mirror_flag": false
+  },
+  "right": {
+    "native_crop_px": [
+      175,
+      240
+    ],
+    "scale_factor": 3.84,
+    "upscaled_from_concept_crop": true,
+    "box_xyxy": [
+      955,
+      115,
+      1130,
+      355
+    ],
+    "path": "input/right.png",
+    "mirror_flag": false
+  },
+  "back": {
+    "native_crop_px": [
+      175,
+      240
+    ],
+    "scale_factor": 3.84,
+    "upscaled_from_concept_crop": true,
+    "box_xyxy": [
+      1185,
+      115,
+      1360,
+      355
+    ],
+    "path": "input/back.png",
+    "mirror_flag": false
+  },
+  "left": {
+    "native_crop_px": [
+      175,
+      240
+    ],
+    "scale_factor": 3.84,
+    "upscaled_from_concept_crop": true,
+    "path": "input/left.png",
+    "mirror_flag": true,
+    "mirrored_from": "right",
+    "mirror_note": "TRUE_MIRROR: left orthographic not on concept sheet; horizontal flip of right/side panel."
+  }
+}

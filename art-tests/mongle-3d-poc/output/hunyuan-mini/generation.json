@@ -1,0 +1,25 @@
+{
+  "model": "tencent/Hunyuan3D-2mini",
+  "subfolder": "hunyuan3d-dit-v2-mini-turbo",
+  "mode": "shape-only",
+  "low_vram_mode": true,
+  "flashvdm": true,
+  "input": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\front.png",
+  "seed": 12345,
+  "steps": 5,
+  "octree_resolution": 256,
+  "num_chunks": 8000,
+  "started": "2026-07-11T16:25:42.215710+00:00",
+  "success": true,
+  "runtime_sec": 1401.24,
+  "peak_vram_GiB": 4.364,
+  "mesh": {
+    "vertices": 208160,
+    "faces": 794072
+  },
+  "outputs": {
+    "glb": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\output\\hunyuan-mini\\mongle_shape.glb",
+    "obj": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\output\\hunyuan-mini\\mongle_shape.obj"
+  },
+  "finished": "2026-07-11T16:49:54.715664+00:00"
+}

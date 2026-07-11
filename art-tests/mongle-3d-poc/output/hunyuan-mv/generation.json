@@ -1,0 +1,37 @@
+{
+  "model": "tencent/Hunyuan3D-2mv",
+  "subfolder": "hunyuan3d-dit-v2-mv-turbo",
+  "mode": "multiview-shape",
+  "inputs": {
+    "front": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\front.png",
+    "left": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\left.png",
+    "back": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\back.png",
+    "right": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\right.png"
+  },
+  "left_is_mirrored": true,
+  "seed": 12345,
+  "steps": 10,
+  "guidance": null,
+  "started": "2026-07-11T16:50:10.374302+00:00",
+  "success": true,
+  "texture_attempted": true,
+  "texture_success": false,
+  "runtime_sec": 421.52,
+  "peak_vram_GiB": 5.396,
+  "mesh": {
+    "vertices": 360630,
+    "faces": 1388416
+  },
+  "outputs": {
+    "glb": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\output\\hunyuan-mv\\mongle_multiview.glb",
+    "obj": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\output\\hunyuan-mv\\mongle_multiview.obj"
+  },
+  "shape_qc": {
+    "pass": true,
+    "notes": [
+      "extents=[1.3491188883781433, 1.968406081199646, 1.6758176684379578]"
+    ]
+  },
+  "texture_error": "No module named 'xatlas'",
+  "finished": "2026-07-11T16:57:26.524602+00:00"
+}

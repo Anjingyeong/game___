@@ -1,0 +1,8 @@
+[2026-07-12T01:25:42] start mini shape-only input=C:\Users\user\.grok\worktrees\documents\fun\art-tests\mongle-3d-poc\input\front.png
+[2026-07-12T01:25:43] torch=2.11.0+cu128 cuda=True
+[2026-07-12T01:25:43] gpu=NVIDIA GeForce RTX 5060
+[2026-07-12T01:26:32] loading pipeline (download may take long)...
+[2026-07-12T01:32:11] flashvdm enabled
+[2026-07-12T01:32:12] cpu_offload skip: 'Hunyuan3DDiTFlowMatchingPipeline' object has no attribute 'components'
+[2026-07-12T01:32:12] running inference...
+[2026-07-12T01:49:54] OK runtime=1401.2s mesh={'vertices': 208160, 'faces': 794072} vram=4.364

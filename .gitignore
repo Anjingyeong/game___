@@ -1,0 +1,15 @@
+﻿
+# --- Mongle 3D POC / ML ---
+.venv/
+art-tests/mongle-3d-poc/.venv/
+art-tests/mongle-3d-poc/hf-cache/
+models/
+checkpoints/
+hf-cache/
+huggingface/
+*.safetensors
+*.ckpt
+*.pth
+__pycache__/
+tools/Hunyuan3D-2/
+tools/TripoSR/
