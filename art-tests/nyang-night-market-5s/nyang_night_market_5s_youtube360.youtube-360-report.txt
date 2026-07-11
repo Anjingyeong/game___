@@ -1,0 +1,15 @@
+﻿YouTube 360째 以鍮??꾨즺
+Input: C:\Users\user\.grok\worktrees\documents\fun\art-tests\nyang-night-market-5s\nyang_night_market_5s_equirect.mp4
+Output: C:\Users\user\.grok\worktrees\documents\fun\art-tests\nyang-night-market-5s\nyang_night_market_5s_youtube360.mp4
+Dimensions: 1920x960
+Equirectangular 2:1 verified: True
+
+Injector inspection:
+Processing: C:\Users\user\.grok\worktrees\documents\fun\art-tests\nyang-night-market-5s\nyang_night_market_5s_youtube360.mp4
+Loaded file...
+	Track 0
+		Spherical = true
+		Stitched = true
+		StitchingSoftware = Spherical Metadata Tool
+		ProjectionType = equirectangular
+	Track 1

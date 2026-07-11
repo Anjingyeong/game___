@@ -1,0 +1,43 @@
+{
+  "title": "냥냥 야시장 사격장",
+  "slug": "nyang-night-market-5s",
+  "duration_seconds": 5,
+  "fps": 30,
+  "equirect": { "width": 1920, "height": 960 },
+  "preview": { "width": 1280, "height": 720 },
+  "beats": [
+    {
+      "id": "start",
+      "from": 0.0,
+      "to": 1.5,
+      "label": "START",
+      "description": "Night market establish + range title + idle cat targets L/R"
+    },
+    {
+      "id": "hit",
+      "from": 1.5,
+      "to": 3.5,
+      "label": "HIT",
+      "description": "Auto-fire hit flash on left and right targets"
+    },
+    {
+      "id": "end",
+      "from": 3.5,
+      "to": 5.0,
+      "label": "END",
+      "description": "CLEAR banner and 360 art-test complete"
+    }
+  ],
+  "stills": [
+    { "id": "start", "time": 0.5, "file": "stills/start-0.5s.png" },
+    { "id": "hit", "time": 2.5, "file": "stills/hit-2.5s.png" },
+    { "id": "end", "time": 4.5, "file": "stills/end-4.5s.png" }
+  ],
+  "outputs": {
+    "preview_mp4": "nyang_night_market_5s_preview.mp4",
+    "equirect_mp4": "nyang_night_market_5s_equirect.mp4",
+    "youtube360_mp4": "nyang_night_market_5s_youtube360.mp4",
+    "report": "nyang_night_market_5s_youtube360.youtube-360-report.txt",
+    "verification": "VERIFICATION.md"
+  }
+}
