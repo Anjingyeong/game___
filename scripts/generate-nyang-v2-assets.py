@@ -374,7 +374,8 @@ def generate_all() -> dict:
     write_cat_svg(ASSETS / "cat" / "cat_idle.svg")
 
     for key, col in [("pink", PINK_J), ("blue", BLUE_J), ("green", GREEN_J)]:
-        for state, sq in [("idle", 0.0), ("squash", 1.0)]:
+        # squash=0.72 keeps a readable flat body (full 1.0 collapses to a thin strip)
+        for state, sq in [("idle", 0.0), ("squash", 0.72)]:
             p = ASSETS / "slimes" / f"slime_{key}_{state}.png"
             make_slime(col, squash=sq).save(p)
             out[f"slime_{key}_{state}"] = p

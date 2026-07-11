@@ -155,9 +155,17 @@ def compose_plate(
         paste_wrap(img, al, lx, ly)
         paste_wrap(img, ar, rx, ry)
 
+    # Particles behind hit targets so jelly/boss body stays readable
+    if particles:
+        pp = scale_to(load(ASSETS / "particles" / f"{particles}.png"), int(h * 0.24))
+        px, py = yaw_pitch_to_xy(particle_yaw, 12.0, w, h, pp.width, pp.height)
+        paste_wrap(img, pp, px, py)
+
     if slime is not None:
         color, state, yaw = slime
-        sp = scale_to(load(ASSETS / "slimes" / f"slime_{color}_{state}.png"), int(h * 0.22))
+        # Center tutorial targets need a larger readable sticker; side hits slightly smaller
+        scale = 0.34 if abs(yaw) < 12 else 0.26
+        sp = scale_to(load(ASSETS / "slimes" / f"slime_{color}_{state}.png"), int(h * scale))
         sx, sy = yaw_pitch_to_xy(yaw, PITCH_CORE, w, h, sp.width, sp.height)
         paste_wrap(img, sp, sx, sy)
 
@@ -166,15 +174,11 @@ def compose_plate(
         bx, by = yaw_pitch_to_xy(YAW_CENTER, PITCH_CORE, w, h, bp.width, bp.height)
         paste_wrap(img, bp, bx, by)
 
-    if particles:
-        pp = scale_to(load(ASSETS / "particles" / f"{particles}.png"), int(h * 0.28))
-        px, py = yaw_pitch_to_xy(particle_yaw, PITCH_CORE, w, h, pp.width, pp.height)
-        paste_wrap(img, pp, px, py)
-
     if cat_pose:
-        # cat is never a hit target; placed slightly lower than core target band edge
-        cp = scale_to(load(ASSETS / "cat" / f"cat_{cat_pose}.png"), int(h * 0.26))
-        cx, cy = yaw_pitch_to_xy(cat_yaw, -4.0, w, h, cp.width, cp.height)
+        # cat is never a hit target; slightly lower + smaller when offset from center hits
+        cat_scale = 0.22 if abs(cat_yaw) > 15 else 0.26
+        cp = scale_to(load(ASSETS / "cat" / f"cat_{cat_pose}.png"), int(h * cat_scale))
+        cx, cy = yaw_pitch_to_xy(cat_yaw, -6.0, w, h, cp.width, cp.height)
         paste_wrap(img, cp, cx, cy)
 
     if end_text:
@@ -187,32 +191,40 @@ def compose_plate(
 
 
 def plate_schedule() -> list[tuple[float, float, dict]]:
-    """(start, end, compose kwargs) for discrete plates covering 0..18s."""
+    """(start, end, compose kwargs) for discrete plates covering 0..18s.
+
+    Guide cat must not stack on top of hit targets. During center tutorial the
+    pink jelly owns yaw 0; cat stands off to the side (~+28°) as a non-target
+    reactor so the squash reads clearly.
+    """
     L, C, R = YAW_LEFT, YAW_CENTER, YAW_RIGHT
+    # Side guide position for center-target beats (keep inside front play FOV)
+    GUIDE = C + 32.0  # clear of center jelly footprint at 0.32*h scale
     return [
-        # 0-2 start hook
+        # 0-2 start hook — cat alone at booth is fine
         (0.0, 1.0, dict(cat_pose="idle", cat_yaw=C, arrows=False)),
         (1.0, 2.0, dict(cat_pose="idle", cat_yaw=C, arrows=True)),
-        # 2-4.5 center tutorial
-        (2.0, 3.2, dict(cat_pose="idle", cat_yaw=C, slime=("pink", "idle", C))),
-        (3.2, 3.6, dict(cat_pose="flinch", cat_yaw=C, slime=("pink", "squash", C), particles="stars", particle_yaw=C)),
-        (3.6, 4.5, dict(cat_pose="idle", cat_yaw=C, slime=("pink", "squash", C), particles="confetti_pink", particle_yaw=C)),
-        # 4.5-7 left
+        # 2-4.5 center tutorial — jelly fully visible at yaw 0; cat guide offset
+        (2.0, 3.2, dict(cat_pose="idle", cat_yaw=GUIDE, slime=("pink", "idle", C))),
+        # particles at slightly higher pitch so they ring the hit without burying the body
+        (3.2, 3.6, dict(cat_pose="flinch", cat_yaw=GUIDE, slime=("pink", "squash", C), particles="stars", particle_yaw=C)),
+        (3.6, 4.5, dict(cat_pose="idle", cat_yaw=GUIDE, slime=("pink", "squash", C), particles="confetti_pink", particle_yaw=C)),
+        # 4.5-7 left — cat at center pointing left; jelly at L (no occlude)
         (4.5, 5.3, dict(cat_pose="point_left", cat_yaw=C, left_light=True)),
         (5.3, 6.3, dict(cat_pose="point_left", cat_yaw=C, left_light=True, slime=("blue", "idle", L))),
         (6.3, 7.0, dict(cat_pose="flinch", cat_yaw=C, left_light=True, slime=("blue", "squash", L), particles="confetti_blue", particle_yaw=L)),
-        # 7-9.5 right
+        # 7-9.5 right — cat at center pointing right; jelly at R
         (7.0, 7.8, dict(cat_pose="point_right", cat_yaw=C, right_light=True)),
         (7.8, 8.8, dict(cat_pose="point_right", cat_yaw=C, right_light=True, slime=("green", "idle", R))),
         (8.8, 9.5, dict(cat_pose="flinch", cat_yaw=C, right_light=True, slime=("green", "squash", R), particles="confetti_pink", particle_yaw=R)),
-        # 9.5-12.5 cat decoy — cat center ally; jelly on left
+        # 9.5-12.5 cat decoy — cat center ally (intentional); jelly only on left
         (9.5, 11.0, dict(cat_pose="headshake", cat_yaw=C, slime=("pink", "idle", L), left_light=True)),
         (11.0, 12.5, dict(cat_pose="headshake", cat_yaw=C, slime=("pink", "squash", L), particles="stars", particle_yaw=L, left_light=True)),
-        # 12.5-16 boss
-        (12.5, 13.8, dict(cat_pose="idle", cat_yaw=C - 25, boss_stage=0)),
-        (13.8, 14.6, dict(cat_pose="flinch", cat_yaw=C - 25, boss_stage=1, particles="stars", particle_yaw=C)),
-        (14.6, 15.4, dict(cat_pose="flinch", cat_yaw=C - 25, boss_stage=2, particles="confetti_pink", particle_yaw=C)),
-        (15.4, 16.0, dict(cat_pose="flinch", cat_yaw=C - 25, boss_stage=3, particles="snacks", particle_yaw=C)),
+        # 12.5-16 boss — cat offset so boss at center is fully visible
+        (12.5, 13.8, dict(cat_pose="idle", cat_yaw=C - 28, boss_stage=0)),
+        (13.8, 14.6, dict(cat_pose="flinch", cat_yaw=C - 28, boss_stage=1, particles="stars", particle_yaw=C)),
+        (14.6, 15.4, dict(cat_pose="flinch", cat_yaw=C - 28, boss_stage=2, particles="confetti_pink", particle_yaw=C)),
+        (15.4, 16.0, dict(cat_pose="flinch", cat_yaw=C - 28, boss_stage=3, particles="snacks", particle_yaw=C)),
         # 16-18 end
         (16.0, 18.0, dict(cat_pose="success", cat_yaw=C, end_text=True, particles="stars", particle_yaw=C)),
     ]
@@ -287,9 +299,13 @@ def which(cmd: str) -> str | None:
 def run(cmd: list[str], log_f) -> None:
     log_f.write("\n$ " + " ".join(cmd) + "\n")
     log_f.flush()
-    p = subprocess.run(cmd, capture_output=True, text=True)
-    log_f.write(p.stdout or "")
-    log_f.write(p.stderr or "")
+    p = subprocess.run(cmd, capture_output=True)
+    def _dec(b: bytes | None) -> str:
+        if not b:
+            return ""
+        return b.decode("utf-8", errors="replace")
+    log_f.write(_dec(p.stdout))
+    log_f.write(_dec(p.stderr))
     log_f.write(f"\nexit={p.returncode}\n")
     log_f.flush()
     if p.returncode != 0:

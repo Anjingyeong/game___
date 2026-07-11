@@ -104,3 +104,9 @@ $env:PATH = "C:\Users\user\AppData\Local\Programs\Python\Python314;C:\msys64\ucr
 py -3 .\scripts\render-nyang-night-market-v2.py --width 3840
 # fallback: --width 2560
 ```
+
+## Center-hit occlusion fix (post-review)
+
+- Guide cat no longer stacks at yaw 0 during 2.0–4.5s center tutorial.
+- Cat offset to ~+32° (non-target reactor); pink jelly owns yaw 0 and is fully visible on `stills/center-hit.png`.
+- Particles drawn behind hit stickers; squash body kept readable (squash factor 0.72, larger center scale).

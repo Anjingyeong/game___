@@ -3,7 +3,12 @@
   "mono": true,
   "playable_forward_fov_deg": [140, 180],
   "zones": {
-    "center": { "yaw_deg": 0, "role": "booth_tutorial_boss" },
+    "center": { "yaw_deg": 0, "role": "booth_tutorial_boss_hit_targets" },
+    "guide_offset_during_center_hits": {
+      "yaw_deg": 28,
+      "role": "non_target_guide_cat_only",
+      "notes": "Cat must not occlude center jelly during 2.0–4.5s tutorial"
+    },
     "left": { "yaw_deg": -55, "yaw_range_deg": [-65, -45], "role": "left_events" },
     "right": { "yaw_deg": 55, "yaw_range_deg": [45, 65], "role": "right_events" },
     "rear": {

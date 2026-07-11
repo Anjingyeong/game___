@@ -20,7 +20,7 @@
       "to": 4.5,
       "label": "CENTER",
       "yaw": 0,
-      "description": "Center jelly, pre-fire SFX ~3.0s, auto hit ~3.2s, squash+stars"
+      "description": "Center jelly at yaw 0 (fully visible); guide cat offset ~+28° (non-target); pre-fire SFX ~3.0s, auto hit ~3.2s, squash+stars"
     },
     {
       "id": "left_event",
