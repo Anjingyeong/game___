@@ -47,6 +47,31 @@ nyang-equirectangular.youtube-360-report.txt
 
 자동화 도구는 YouTube 채널에 업로드하지 않습니다. 업로드는 계정 권한이 필요한 마지막 한 단계라 사용자가 수행해야 합니다.
 
+## 냥냥 야시장 사격장 — V1 (5초 기술 시안, 보존)
+
+`art-tests/nyang-night-market-5s/` — 기존 5초 기술 디버그 시안. **삭제하지 않음.**
+
+```powershell
+.\scripts\render-nyang-night-market-5s.ps1
+```
+
+## 냥냥 야시장 사격장 — V2 (전방형 18초 아케이드)
+
+`art-tests/nyang-night-market-v2/` — 종이 인형극/스티커 스타일, 전방 140°–180° L/C/R만 사용.
+
+```powershell
+py -3 .\scripts\render-nyang-night-market-v2.py --width 3840
+```
+
+생성 결과:
+
+- `nyang_night_market_v2_preview.mp4` — 전방 미리보기 1280×720 (18s)
+- `nyang_night_market_v2_equirect.mp4` — 3840×1920 2:1 equirectangular (18s)
+- `nyang_night_market_v2_youtube360.mp4` — spherical 메타데이터 주입본
+- `stills/` start · center-hit · left-hit · right-hit · cat-decoy · boss-hit · end
+- `design/DESIGN.md`, `timeline.json`, `layout.json`, `reports/VERIFICATION.md`
+- `comparison/v1-v2.png`
+
 ## 포함한 외부 도구
 
 `vendor/spatial-media`에는 Google의 공개 [Spatial Media](https://github.com/google/spatial-media) 메타데이터 도구가 들어 있습니다. 이 도구가 MP4/MOV에 구면·equirectangular 메타데이터를 기록합니다.
