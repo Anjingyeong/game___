@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+  font-family: "Malgun Gothic", system-ui, sans-serif;
+  background: #061923;
+  color: #e6f7ff;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-width: 320px; background: radial-gradient(circle at 50% 0%, #0f4055, #061923 62%); }
+
+.shell { width: min(1120px, calc(100% - 32px)); margin: 32px auto; }
+
+header { margin-bottom: 16px; }
+
+.eyebrow { margin: 0; color: #87e1ff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; }
+
+h1 { margin: 0.25rem 0; font-size: clamp(1.5rem, 4vw, 2.25rem); }
+
+header > p:last-child { margin: 0; color: #bbd4df; }
+
+.viewport { position: relative; overflow: hidden; border: 1px solid #4eb7d9; border-radius: 12px; background: #071d28; box-shadow: 0 12px 36px #0008; }
+
+canvas { display: block; width: 100%; aspect-ratio: 16 / 9; cursor: grab; touch-action: none; }
+
+canvas:active { cursor: grabbing; }
+
+.reticle { position: absolute; inset: 50% auto auto 50%; width: 32px; height: 32px; translate: -50% -50%; border: 2px solid #fff; border-radius: 50%; pointer-events: none; box-shadow: 0 0 12px #9cecff; }
+
+.reticle::before, .reticle::after { content: ""; position: absolute; background: #fff; }
+.reticle::before { width: 2px; height: 46px; left: 13px; top: -9px; }
+.reticle::after { width: 46px; height: 2px; left: -9px; top: 13px; }
+
+.debug { margin-top: 16px; border: 1px solid #28566b; border-radius: 10px; background: #041018cc; }
+
+dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; }
+
+dl > div { min-width: 0; padding: 14px; border-right: 1px solid #28566b; }
+dl > div:last-child { border-right: 0; }
+dt { color: #8fb0bf; font-size: 0.78rem; }
+dd { margin: 4px 0 0; overflow: hidden; color: #fff4b0; font-family: ui-monospace, monospace; font-size: 0.95rem; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .shell { width: min(100% - 20px, 1120px); margin: 20px auto; }
+  dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  dl > div { border-bottom: 1px solid #28566b; }
+  dl > div:nth-child(2n) { border-right: 0; }
+}

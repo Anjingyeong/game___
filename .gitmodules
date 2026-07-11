@@ -1,0 +1,3 @@
+[submodule "vendor/spatial-media"]
+	path = vendor/spatial-media
+	url = https://github.com/google/spatial-media.git

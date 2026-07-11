@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>냥 360° 입력 검증판</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">YOUTUBE 360° TECHNICAL POC</p>
+        <h1>냥 360° 시점 입력 검증판</h1>
+        <p>WASD 또는 캔버스 드래그로 yaw/pitch를 움직이세요. 표적은 한 방향씩만 보입니다.</p>
+      </header>
+      <section class="viewport" aria-label="360도 시점 검증 화면">
+        <canvas id="scene" width="1280" height="720" tabindex="0"></canvas>
+        <div class="reticle" aria-hidden="true"></div>
+      </section>
+      <section class="debug" aria-label="디버그 정보">
+        <dl>
+          <div><dt>yaw</dt><dd id="yaw">0.0°</dd></div>
+          <div><dt>pitch</dt><dd id="pitch">0.0°</dd></div>
+          <div><dt>다음 자동 발사</dt><dd id="countdown">3.0s</dd></div>
+          <div><dt>테스트 모드</dt><dd id="mode">정면 기준</dd></div>
+          <div><dt>현재 보이는 표적 ID</dt><dd id="target">없음</dd></div>
+        </dl>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
