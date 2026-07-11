@@ -1,0 +1,75 @@
+{
+  "title": "냥냥 야시장 사격장",
+  "version": "v2",
+  "duration_seconds": 18,
+  "fps": 30,
+  "subtitle_hud": false,
+  "scoring": false,
+  "timing_cues": "pre_fire_sfx_plus_simultaneous_zone_hits",
+  "beats": [
+    {
+      "id": "start_hook",
+      "from": 0.0,
+      "to": 2.0,
+      "label": "START",
+      "description": "Booth lights, guide cat, left/right arrows; no long copy"
+    },
+    {
+      "id": "center_tutorial",
+      "from": 2.0,
+      "to": 4.5,
+      "label": "CENTER",
+      "yaw": 0,
+      "description": "Center jelly, pre-fire SFX ~3.0s, auto hit ~3.2s, squash+stars"
+    },
+    {
+      "id": "left_event",
+      "from": 4.5,
+      "to": 7.0,
+      "label": "LEFT",
+      "yaw": -55,
+      "description": "Left light + cat points left; blue jelly hit"
+    },
+    {
+      "id": "right_event",
+      "from": 7.0,
+      "to": 9.5,
+      "label": "RIGHT",
+      "yaw": 55,
+      "description": "Right cue + cat points right; green jelly hit"
+    },
+    {
+      "id": "cat_decoy",
+      "from": 9.5,
+      "to": 12.5,
+      "label": "DECOY",
+      "description": "Cat center ally (headshake); jelly on left is only hit target"
+    },
+    {
+      "id": "boss",
+      "from": 12.5,
+      "to": 16.0,
+      "label": "BOSS",
+      "yaw": 0,
+      "description": "Large jelly boss multi-stage squash; snacks+stars finale"
+    },
+    {
+      "id": "end",
+      "from": 16.0,
+      "to": 18.0,
+      "label": "END",
+      "copy": ["몇 마리 잡았나요?", "다시 도전!"],
+      "description": "Success pose; short retry copy only"
+    }
+  ],
+  "stills": {
+    "start.png": 1.2,
+    "center-hit.png": 3.4,
+    "left-hit.png": 6.5,
+    "right-hit.png": 9.0,
+    "cat-decoy.png": 10.2,
+    "boss-hit.png": 15.0,
+    "end.png": 17.0
+  },
+  "pre_fire_sfx_seconds": [3.0, 6.1, 8.6, 10.8, 13.5]
+}

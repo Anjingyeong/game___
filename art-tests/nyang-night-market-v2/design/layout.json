@@ -1,0 +1,31 @@
+{
+  "projection": "equirectangular",
+  "mono": true,
+  "playable_forward_fov_deg": [140, 180],
+  "zones": {
+    "center": { "yaw_deg": 0, "role": "booth_tutorial_boss" },
+    "left": { "yaw_deg": -55, "yaw_range_deg": [-65, -45], "role": "left_events" },
+    "right": { "yaw_deg": 55, "yaw_range_deg": [45, 65], "role": "right_events" },
+    "rear": {
+      "yaw_range_deg": [150, 210],
+      "role": "decorative_only",
+      "required_targets": false,
+      "notes": "market entrance silhouette / small cat easter egg only"
+    }
+  },
+  "pitch_policy": {
+    "core_targets_deg": [-8, 8],
+    "sky": "lanterns_and_signs_only",
+    "ground": "floor_stalls_decor_only",
+    "require_ws_look": false
+  },
+  "controls_intent": {
+    "primary": ["A", "D", "drag_horizontal"],
+    "not_required": ["W", "S", "pitch_look"]
+  },
+  "equirect_mapping": {
+    "yaw_zero": "image_center",
+    "x_formula": "w/2 + yaw/360*w",
+    "y_formula": "h/2 - pitch/180*h"
+  }
+}
