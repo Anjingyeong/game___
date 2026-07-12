@@ -19,8 +19,8 @@
 2. Image-to-3D treated that **vertical crop edge as a real silhouette**, so the mesh grew a **flat cut face** instead of a full rounded body.
 3. The run was **shape-only** (no texture). Missing texture on that result is **normal**, not a separate bug.
 4. Even with left/right/back files present, those crops came from the same low-res turnaround strip and **could not guarantee side/back quality**; a **single reliable front** was never available.
-5. **Do not** salvage the cut mesh in Blender (no forced hole-fill / sculpt “as if” the body existed).
-6. **Do not** enlarge or **inpaint** the clipped images to invent missing pixels.
+5. **Do not salvage** the cut mesh in Blender (no forced hole-fill / sculpt “as if” the body existed).
+6. **Do not upscale** or **inpaint** the clipped images to invent missing pixels.
 
 ## Policy going forward
 
