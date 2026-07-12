@@ -1,0 +1,18 @@
+{
+  "required_views": ["front", "left", "right", "back"],
+  "min_margin_fraction": 0.10,
+  "preferred_margin_fraction": 0.15,
+  "min_image_size": 512,
+  "forbid_upscale_repair_of_clipped": true,
+  "forbid_inpaint_repair": true,
+  "forbid_blender_salvage_of_cut_meshes": true,
+  "first_model_props": {
+    "disallow": ["bag", "pudding", "cart"],
+    "scarf_policy": "simple_band_or_omit",
+    "scarf_note": "Complex scarf geometry is out of scope for first shape; use a simple band or omit."
+  },
+  "generation": {
+    "blocked_until_gate_pass": true,
+    "when_ready": "Hunyuan3D-2mv shape-only first; texture only after F/L/B/R shape OK; then orthographic screenshots"
+  }
+}

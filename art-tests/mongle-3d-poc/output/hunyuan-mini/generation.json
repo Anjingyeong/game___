@@ -1,0 +1,75 @@
+{
+  "success": false,
+  "blocked": true,
+  "reason": "input_gate",
+  "gate": {
+    "pass": false,
+    "blocked": true,
+    "message": "BLOCKED \u2014 do not run 3D generation",
+    "min_margin_fraction": 0.1,
+    "views": {
+      "front": {
+        "path": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\front.png",
+        "exists": false,
+        "pass": false,
+        "errors": [
+          "missing file"
+        ]
+      },
+      "left": {
+        "path": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\left.png",
+        "exists": false,
+        "pass": false,
+        "errors": [
+          "missing file"
+        ]
+      },
+      "right": {
+        "path": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\right.png",
+        "exists": false,
+        "pass": false,
+        "errors": [
+          "missing file"
+        ]
+      },
+      "back": {
+        "path": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\back.png",
+        "exists": false,
+        "pass": false,
+        "errors": [
+          "missing file"
+        ]
+      }
+    },
+    "props": {
+      "pass": true,
+      "warnings": [
+        "props_declared.json missing \u2014 ensure no bag/pudding/cart; scarf simple or omit"
+      ],
+      "errors": [],
+      "disallow": [
+        "bag",
+        "pudding",
+        "cart",
+        "\uc218\ub808",
+        "\ud478\ub529",
+        "\uac00\ubc29"
+      ],
+      "scarf_policy": "simple_band_or_omit"
+    },
+    "errors": [
+      "blocked: needs full-body multiview inputs (front/left/right/back) meeting 10\u201315% margin; generation stopped (see baseline/failure)",
+      "front: missing file",
+      "left: missing file",
+      "right: missing file",
+      "back: missing file"
+    ],
+    "policy": {
+      "no_upscale_inpaint_repair": true,
+      "no_blender_salvage_of_cut_meshes": true,
+      "shape_only_first": true,
+      "texture_only_after_shape_ok": true
+    }
+  },
+  "finished": "2026-07-12T01:56:47.385090+00:00"
+}
