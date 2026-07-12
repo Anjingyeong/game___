@@ -6,3 +6,9 @@
 [2026-07-12T01:32:12] cpu_offload skip: 'Hunyuan3DDiTFlowMatchingPipeline' object has no attribute 'components'
 [2026-07-12T01:32:12] running inference...
 [2026-07-12T01:49:54] OK runtime=1401.2s mesh={'vertices': 208160, 'faces': 794072} vram=4.364
+[2026-07-12T10:56:47] BLOCKED by input gate: BLOCKED — do not run 3D generation
+[2026-07-12T10:56:47]   - blocked: needs full-body multiview inputs (front/left/right/back) meeting 10–15% margin; generation stopped (see baseline/failure)
+[2026-07-12T10:56:47]   - front: missing file
+[2026-07-12T10:56:47]   - left: missing file
+[2026-07-12T10:56:47]   - right: missing file
+[2026-07-12T10:56:47]   - back: missing file

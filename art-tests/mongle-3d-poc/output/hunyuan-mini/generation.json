@@ -1,108 +1,75 @@
 {
-  "seed": 12345,
-  "steps": 5,
-  "guidance": null,
-  "runtime_sec": 1401.24,
-  "peak_vram_GiB": 4.364,
-  "started": "2026-07-11T16:25:42.215710+00:00",
-  "inputs": null,
-  "input": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\front.png",
-  "left_is_mirrored": null,
-  "low_vram_mode": true,
-  "flashvdm": true,
-  "mode": "shape-only",
-  "model": "tencent/Hunyuan3D-2mini",
-  "subfolder": "hunyuan3d-dit-v2-mini-turbo",
-  "success": true,
-  "mesh": {
-    "vertices": 208120,
-    "faces": 416240,
-    "raw_vertices": 585946,
-    "raw_faces": 794072,
-    "raw_components": 377759,
-    "raw_floater_face_pct": 47.582,
-    "main_watertight": true,
-    "raw_watertight": false
-  },
-  "shape_qc": {
-    "pass": true,
-    "raw": {
-      "pass": false,
-      "cleaned": false,
-      "stats": {
-        "components": 377759,
-        "total_faces": 794072,
-        "total_vertices": 585946,
-        "main_faces": 416240,
-        "main_vertices": 208120,
-        "floater_faces": 377832,
-        "floater_vertices": 377826,
-        "floater_face_pct": 47.582,
-        "floater_components": 377758,
-        "junk_like_components_faces_le_4": 377756,
-        "raw_watertight": false,
-        "main_watertight": true,
-        "main_extents": [
-          1.5113113522529602,
-          1.9571173191070557,
-          1.3673783540725708
+  "success": false,
+  "blocked": true,
+  "reason": "input_gate",
+  "gate": {
+    "pass": false,
+    "blocked": true,
+    "message": "BLOCKED \u2014 do not run 3D generation",
+    "min_margin_fraction": 0.1,
+    "views": {
+      "front": {
+        "path": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\front.png",
+        "exists": false,
+        "pass": false,
+        "errors": [
+          "missing file"
         ]
       },
-      "notes": [
-        "raw floater_face_pct=47.582 > 5.0 (377758 floater components) \u2014 requires largest-component strip",
-        "high component count: 377759"
-      ],
-      "thresholds": {
-        "max_floater_face_pct": 5.0,
-        "min_main_faces": 500,
-        "require_main_watertight": false
+      "left": {
+        "path": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\left.png",
+        "exists": false,
+        "pass": false,
+        "errors": [
+          "missing file"
+        ]
+      },
+      "right": {
+        "path": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\right.png",
+        "exists": false,
+        "pass": false,
+        "errors": [
+          "missing file"
+        ]
+      },
+      "back": {
+        "path": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\input\\back.png",
+        "exists": false,
+        "pass": false,
+        "errors": [
+          "missing file"
+        ]
       }
     },
-    "cleaned": {
+    "props": {
       "pass": true,
-      "cleaned": true,
-      "stats": {
-        "components": 1,
-        "total_faces": 416240,
-        "total_vertices": 208120,
-        "main_faces": 416240,
-        "main_vertices": 208120,
-        "floater_faces": 0,
-        "floater_vertices": 0,
-        "floater_face_pct": 0.0,
-        "floater_components": 0,
-        "junk_like_components_faces_le_4": 0,
-        "raw_watertight": true,
-        "main_watertight": true,
-        "main_extents": [
-          1.5113113522529602,
-          1.9571173191070557,
-          1.3673783540725708
-        ]
-      },
-      "notes": [],
-      "thresholds": {
-        "max_floater_face_pct": 5.0,
-        "min_main_faces": 500,
-        "require_main_watertight": false
-      }
+      "warnings": [
+        "props_declared.json missing \u2014 ensure no bag/pudding/cart; scarf simple or omit"
+      ],
+      "errors": [],
+      "disallow": [
+        "bag",
+        "pudding",
+        "cart",
+        "\uc218\ub808",
+        "\ud478\ub529",
+        "\uac00\ubc29"
+      ],
+      "scarf_policy": "simple_band_or_omit"
     },
-    "notes": [
-      "raw components=377759 floater_face_pct=47.582",
-      "cleaned components=1 faces=416240 watertight=True",
-      "raw floater_face_pct=47.582 > 5.0 (377758 floater components) \u2014 requires largest-component strip",
-      "high component count: 377759"
-    ]
+    "errors": [
+      "blocked: needs full-body multiview inputs (front/left/right/back) meeting 10\u201315% margin; generation stopped (see baseline/failure)",
+      "front: missing file",
+      "left: missing file",
+      "right: missing file",
+      "back: missing file"
+    ],
+    "policy": {
+      "no_upscale_inpaint_repair": true,
+      "no_blender_salvage_of_cut_meshes": true,
+      "shape_only_first": true,
+      "texture_only_after_shape_ok": true
+    }
   },
-  "outputs": {
-    "glb": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\output\\hunyuan-mini\\mongle_shape.glb",
-    "obj": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\output\\hunyuan-mini\\mongle_shape.obj",
-    "raw_glb": "C:\\Users\\user\\.grok\\worktrees\\documents\\fun\\art-tests\\mongle-3d-poc\\output\\hunyuan-mini\\mongle_shape_raw.glb"
-  },
-  "cleanup_applied": true,
-  "cleanup_finished": "2026-07-11T17:12:53.243045+00:00",
-  "texture_attempted": false,
-  "texture_success": false,
-  "texture_error": null,
-  "finished": "2026-07-11T17:12:53.243057+00:00"
+  "finished": "2026-07-12T01:56:47.385090+00:00"
 }

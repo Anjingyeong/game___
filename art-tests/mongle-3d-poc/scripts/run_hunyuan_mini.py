@@ -53,6 +53,31 @@ def mesh_stats(mesh) -> dict:
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
+    # Gate: refuse clipped / incomplete multiview (no inventing pixels)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import validate_inputs
+
+    gate = validate_inputs.validate_input_dir(POC / "input")
+    if not gate.get("pass"):
+        log(f"BLOCKED by input gate: {gate.get('message')}")
+        for e in gate.get("errors", [])[:20]:
+            log(f"  - {e}")
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / "generation.json").write_text(
+            json.dumps(
+                {
+                    "success": False,
+                    "blocked": True,
+                    "reason": "input_gate",
+                    "gate": gate,
+                    "finished": datetime.now(timezone.utc).isoformat(),
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        return 2
+
     gen = {
         "model": "tencent/Hunyuan3D-2mini",
         "subfolder": "hunyuan3d-dit-v2-mini-turbo",
@@ -66,6 +91,7 @@ def main() -> int:
         "num_chunks": 8000,
         "started": datetime.now(timezone.utc).isoformat(),
         "success": False,
+        "input_gate": gate,
     }
     log(f"start mini shape-only input={gen['input']}")
     try:

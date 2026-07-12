@@ -3,3 +3,9 @@
 [2026-07-12T01:57:10] inference...
 [2026-07-12T01:57:24] shape OK {'vertices': 360630, 'faces': 1388416} qc={'pass': True, 'notes': ['extents=[1.3491188883781433, 1.968406081199646, 1.6758176684379578]']}
 [2026-07-12T01:57:26] texture FAIL: No module named 'xatlas'
+[2026-07-12T10:56:47] BLOCKED by input gate: BLOCKED — do not run 3D generation
+[2026-07-12T10:56:47]   - blocked: needs full-body multiview inputs (front/left/right/back) meeting 10–15% margin; generation stopped (see baseline/failure)
+[2026-07-12T10:56:47]   - front: missing file
+[2026-07-12T10:56:47]   - left: missing file
+[2026-07-12T10:56:47]   - right: missing file
+[2026-07-12T10:56:47]   - back: missing file

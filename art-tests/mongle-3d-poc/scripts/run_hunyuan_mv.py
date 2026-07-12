@@ -40,6 +40,31 @@ def mesh_stats(mesh) -> dict:
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "textures").mkdir(exist_ok=True)
+    # Gate first: full-body multiview + margin; shape-only only when pass
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import validate_inputs
+
+    gate = validate_inputs.validate_input_dir(POC / "input")
+    if not gate.get("pass"):
+        log(f"BLOCKED by input gate: {gate.get('message')}")
+        for e in gate.get("errors", [])[:20]:
+            log(f"  - {e}")
+        (OUT / "generation.json").write_text(
+            json.dumps(
+                {
+                    "success": False,
+                    "blocked": True,
+                    "reason": "input_gate",
+                    "gate": gate,
+                    "policy": "Hunyuan3D-2mv shape-only only after full-body multiview passes; texture later",
+                    "finished": datetime.now(timezone.utc).isoformat(),
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        return 2
+
     gen = {
         "model": "tencent/Hunyuan3D-2mv",
         "subfolder": "hunyuan3d-dit-v2-mv-turbo",
@@ -50,7 +75,6 @@ def main() -> int:
             "back": str(POC / "input" / "back.png"),
             "right": str(POC / "input" / "right.png"),
         },
-        "left_is_mirrored": True,
         "seed": 12345,
         "steps": 10,
         "guidance": None,
@@ -58,8 +82,10 @@ def main() -> int:
         "success": False,
         "texture_attempted": False,
         "texture_success": False,
+        "input_gate": gate,
+        "shape_only_first": True,
     }
-    log("start multiview")
+    log("start multiview (shape-only first; gate passed)")
     try:
         import torch
         from PIL import Image

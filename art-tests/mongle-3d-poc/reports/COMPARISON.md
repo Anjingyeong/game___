@@ -1,8 +1,12 @@
 # Mongle image-to-3D POC — COMPARISON
 
-**Date:** 2026-07-12 (updated after mesh integrity cleanup)  
+**Date:** 2026-07-12 (updated after clipped-front failure archive)  
 **Branch:** `feat/mongle-3d-poc`  
 **Character:** 몽글이 (concept sheet design reference only; full sheet never used as a single 3D prompt)
+
+> **ACTIVE GENERATION STOPPED.** Prior mini/mv meshes and clipped inputs are archived under  
+> `baseline/failure/clipped-front-2026-07-12/` and are **not** current deliverables.  
+> See `reports/STATUS.md` and that folder’s `FAILURE_REPORT.md`.
 
 ## Inputs
 
